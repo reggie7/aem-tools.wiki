@@ -2,8 +2,9 @@ Welcome to the AEM Tools wiki. My name is [Radosław Wesołowski](http://reggie-
 
 ***
 
-The installation should be straightforward if you have experience with AEM via maven workflow. Just remember to have the [Adobe stuff](http://helpx.adobe.com/experience-manager/kb/SetUpTheAdobeMavenRepository.html) in settings.xml. It was developed and tested on 6.3 without any additional hotfixes or service packs.
-
+The installation should be straightforward if you have experience with AEM via maven workflow. It was developed and tested on 6.3 without any additional hotfixes or service packs. Just remember to have the [Adobe stuff](http://helpx.adobe.com/experience-manager/kb/SetUpTheAdobeMavenRepository.html) in settings.xml (ckeck out [README](https://github.com/reggie7/aem-tools/blob/master/README.md) in case of doubt).
 Once the code is installed to localhost - you can browse the sample pages from both [/content/enigmatic](http://localhost:4502/sites.html/content/enigmatic) branch and from [/content/mobirise](http://localhost:4502/sites.html/content/mobirise) one.
-The [first](http://localhost:4502/sites.html/content/enigmatic) part is very raw and its purpose is to show the minimal setup of features presented without additional flamboyances that come with the fully featured corporate website equipped with fancy designs and lots of custom front-end code.
+
+The [first](http://localhost:4502/sites.html/content/enigmatic) part is very raw and its purpose is to show the minimal setup of features presented without additional flamboyances that come with the fully featured corporate website equipped with fancy designs and lots of custom front-end code. All of the core code is there as well.
+
 The [second](http://localhost:4502/sites.html/content/mobirise) piece is quite the opposite. It's much closer to a real life scenario usage of the features. It's definitely not a production ready project in there yet, but still it should hopefully be quite close to such state. The front end comes from [Mobirise's](https://mobirise.com/) Free HTML Bootstrap templates: [One Page](https://mobirise.com/bootstrap-template/one-page.html) and [Blog Demo](https://mobirise.com/bootstrap-template/blog.html). The ones linked might differ from the version used by me since they've updated their examples.
