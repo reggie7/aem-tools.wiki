@@ -36,7 +36,7 @@ So what possible solutions do we have for such a setup? I've seen a couple in my
 
 The first approach is the easiest yet naive. We simply show the author a different view of our component. In publish we present the final rendition view, but for editing we include the parsys of partial items vertically.
 
-![complex component items parsys](http://reggie-7.pl/resources/aem/complex_component_items_parsys.png)
+![complex component items parsys](http://reggie-7.pl/resources/aem/complex_component_items_parsys_expanded.png)
 
 But imagine what happens when an author wants to add several compound components and all of them are unfolded like that. The page becomes unnecesserily elongated and it becomes unbearable for the content entry staff.
 
