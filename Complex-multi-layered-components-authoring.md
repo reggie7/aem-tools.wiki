@@ -53,3 +53,9 @@ The reference approach adds another layer that could be avoided otherwise. You n
 Option number four would be using a **multifield** or _multicompositefield_ for the individual items. But imagine handling many non-trivial such sub-components in a simple list within a single dialog. And if they have to contain, let's say, some links or buttons? And what if you want them to be of totally different types? E.g. a video, an image, an iframe - all within your slides of your slider. And God forbid if you use the ugly JSON approach storage within JCR...
 
 The best approach I've seen out there is actually something I cannot reproduce right now... The main component's dialog was equipped with a widget of an unknown (as of now) xtype to me. The widget allowed a list of sub-components and direct opening of their dialogs from within the main dialog. Might be it was a custom one or maybe I've missed it somehow from [the list](https://docs.adobe.com/docs/en/aem/6-3/develop/components/xtypes.html) (_slideshow_ xtype seems too limited).
+
+## Solutions!
+Here are the tools that I would use:
+* [[Focus Mode|focus-mode]]
+* [[Zoom Mode|zoom-mode]]
+* [[Expand Mode|expand-mode]]
