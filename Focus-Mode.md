@@ -26,3 +26,10 @@ Now when in focus mode [focus.html](/reggie7/aem-tools/blob/zoom-author-mode/ui.
 * displays all its children if the parsys is a descendant of the **target** resource (**inner** is _true_).
 
 This will ensure to only show what is relevant in regards to the **target** resource passed as a parameter - just the way the video shows. Note that the described mechanism only covers content from paragraph systems of the page. Fixed resources need their own approach.
+
+# Usage
+The simplest way to use the focus functionality is by incorporating the [focus link](/reggie7/aem-tools/tree/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/author/focus) the way it is showcased in the [reference](http://localhost:4502/cf#/content/enigmatic/reference.html) example. Then it would basically show the same component, but isolated from others.
+
+For complex components one can use focus to show different views within author environment the way it works inside [focusable](http://localhost:4502/editor.html/content/enigmatic/focusable.html) example. The two things to do then for the developer are to appropriately configure [cq:editConfig](/reggie7/aem-tools/blob/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/_cq_editConfig.xml) (to enable the editbar button) and add [focus](/reggie7/aem-tools/blob/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/focus.html) selector script.
+
+Focus is nice for one level depth of complexity. At least that's the way it's showcased in the project. For even more complex components [[zoom mode|zoom-mode]] has more examples within [AEM Tools](/reggie7/aem-tools).
