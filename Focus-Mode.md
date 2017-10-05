@@ -22,6 +22,47 @@ All of the above relies heavily on the custom [parsys](/reggie7/aem-tools/tree/z
 * **child** - a String that holds a path of the **target** resource relative to the current resource (if the latter is its ancestor, so basically when **outer** is _true_),
 * **parent** - a boolean that answers the question: "Am I the parent of the **target** resource?".
 
+Let's consider this resource tree example:
+
+![complex java example](http://reggie-7.pl/resources/aem/complex_java.png)
+
+and assume that we have **target="/content/enigmatic/table/jcr:content/content/table/rows/row_1"**. In this setup the following are the values of the above properties depending on the current resource **resource**:
+* resource=**/content/enigmatic/table/jcr:content/content**:
+    * expand = false
+    * outer = true
+    * inner = false
+    * unrelated = false
+    * child = "table"
+    * parent = false
+* resource=**/content/enigmatic/table/jcr:content/content/table/header**:
+    * expand = false
+    * outer = false
+    * inner = false
+    * unrelated = true
+    * child = null
+    * parent = false
+* resource=**/content/enigmatic/table/jcr:content/content/table/rows**:
+    * expand = false
+    * outer = true
+    * inner = false
+    * unrelated = false
+    * child = "row_1"
+    * parent = true
+* resource=**/content/enigmatic/table/jcr:content/content/table/rows/row_1**:
+    * expand = true
+    * outer = false
+    * inner = false
+    * unrelated = false
+    * child = null
+    * parent = false
+* resource=**/content/enigmatic/table/jcr:content/content/table/rows/row_1/items**:
+    * expand = false
+    * outer = false
+    * inner = true
+    * unrelated = false
+    * child = null
+    * parent = false
+
 Now when in focus mode [focus.html](/reggie7/aem-tools/blob/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html) of the [parsys](/reggie7/aem-tools/tree/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys) will be used instead of the selectors-free code. And the selector [script](/reggie7/aem-tools/blob/zoom-author-mode/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html) does the following (using output from the [ComplexComponent](/reggie7/aem-tools/blob/zoom-author-mode/core/src/main/java/pl/enigmatic/aem/ComplexComponent.java)):
 * displays author info, if the current parsys rendered is the direct parent of the **target** resource (**parent** is _true_),
 * displays the direct **child** of the parsys if the child is an ancestor of the **target** resource (**outer** is _true_),
