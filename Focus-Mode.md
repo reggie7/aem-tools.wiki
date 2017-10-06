@@ -28,3 +28,35 @@ The simplest way to use the focus functionality is by incorporating the [focus l
 For complex components one can use focus to show different views within author environment the way it works inside [focusable](http://localhost:4502/editor.html/content/enigmatic/focusable.html) example. The two things to do then for the developer are to appropriately configure [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/_cq_editConfig.xml) (to enable the editbar button) and add custom [focus](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/focus.html) selector script. The latter would then need to render the component the way we need to show it focused - most likely with additional authoring options. A nice example is the blog [stage](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/stage) component's [focus](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/stage/focus.html) mode showcased in sample content's [blog](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/blog.focus.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fblog%2Fjcr%3Acontent%2Fcontent%2Fstage) page.
 
 Focus is nice for one level depth of complexity. At least that's the way it's mostly showcased in the project. For even more complex components [[zoom mode|zoom-mode]] has more examples within [AEM Tools](/reggie7/aem-tools). To see how focus can be set up to work as a level of nested special modes please check [table example](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table).
+
+## Scheme for containers
+
+The most common (from my experience) usage comes from container-like complex components (like e.g. [slider](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/slider) from [blog](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/blog.focus.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fblog%2Fjcr%3Acontent%2Fcontent%2Fslider) page). Let's consider the schema below:
+
+![schematic complex component](http://reggie-7.pl/resources/aem/complex_component.png)
+
+The component consists of an arbitrary number of items and the end user will see them in a parsys unfriendly layout. What is more - the markup of the items does not need to necessarily fit AEM's parsys markup. But as AEM developers we'd like to make it authorable - and actually parsys is usually our tool of choice in such events (if not - [[it should be|Complex-multi-layered-components-authoring#solutions]]). So in focus mode (also in [[zoom|zoom-mode]] or [[expand|expand-mode]] modes) we would transform the layout to look like this:
+
+![schematic complex component focused](http://reggie-7.pl/resources/aem/complex_component_focused.png)
+
+What stands out is that:
+* the layout is now much more parsys-friendly
+* each single item is actually the complex container with one child inside
+* arrows are skipped - representing all that is not necessarily needed for authoring
+
+[parsys/focus.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html) handles one part of our needs out of the box. But now we will need to handle the above transformation customized for each such component on its own. We'd do it like this:
+* add **focus** action button to **cq:editConfig**,
+* add **focus.html** to the complex container component and fill it with simplest code that includes appropriate raw parsys,
+* add **focus.html** to the item component(s) to fill it with container's markup stripped out of useless stuff and replace the list of items by an include of current main script.
+
+Let's say the container pseudo-markup looks like this:
+
+`
+    <ul class="container">
+        <li>#include item_1</li>
+        <li>#include item_2</li>
+        <li>#include item_3</li>
+    </ul>
+`
+
+Then the container's pseudo-**focus.html** would look like this: `<div #include items></div>` and respectively for a single item's pseudo-**focus.html** we'd have: `<ul class="container"><li #include item.html></li></ul>`. There are many examples for [[zoom mode|zoom-mode]] that conform to the above schema, please check e.g. [gallery](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery)'s sample [page](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.html) and [code](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/zoomed.html) (also for [item](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/item/zoom.html)).
