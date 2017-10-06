@@ -59,3 +59,5 @@ Here are the tools that I would use:
 * [[Focus Mode|focus-mode]]
 * [[Zoom Mode|zoom-mode]]
 * [[Expand Mode|expand-mode]]
+
+Please familiarize yourself with [[parsys and ComplexComponent|Enigmatic-parsys-and-ComplexComponent.java]] to better understand those above.
