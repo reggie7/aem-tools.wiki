@@ -14,7 +14,7 @@ The most complex example is definitely the [table](http://localhost:4502/cf#/con
 
 # Under the hood
 All of the above relies heavily on the custom [[parsys|Enigmatic-parsys-and-ComplexComponent.java]] to which we can add custom selectors. The script that makes all of the above functionality work is [parsys/focus.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html). It's using a [[ComplexComponent|Enigmatic-parsys-and-ComplexComponent.java]] model class. When in focus mode [focus.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html) of the [parsys](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys) will be used instead of the selectors-free code. And the selector [script](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/focus.html) does the following (using output from the [[ComplexComponent|Enigmatic-parsys-and-ComplexComponent.java]]) **c**:
-* displays author info, if the current parsys rendered is the direct parent of the c.**target** resource (c.**parent** is _true_),
+* displays author info, if the current parsys rendered is the direct parent of c.**target** resource (c.**parent** is _true_),
 * displays c.**child** of the parsys if the child is an ancestor of c.**target** resource (c.**outer** is _true_),
 * displays all its children if the parsys is a descendant of c.**target** resource (c.**inner** is _true_).
 
