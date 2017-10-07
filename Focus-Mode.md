@@ -37,7 +37,7 @@ The most common (from my experience) usage comes from container-like complex com
 
 The component consists of an arbitrary number of items and the end user will see them in a parsys unfriendly layout. What is more - the markup of the items does not need to necessarily fit AEM's parsys markup. But as AEM developers we'd like to make it authorable - and actually parsys is usually our tool of choice in such events (if not - [[it should be|Complex-multi-layered-components-authoring#solutions]]). So in focus mode (also in [[zoom|zoom-mode]] or [[expand|expand-mode]] modes) we would transform the layout to look like this:
 
-![schematic complex component focused](http://reggie-7.pl/resources/aem/complex_component_focused.png)
+![schematic complex component focused](http://reggie-7.pl/resources/aem/complex_component_parsys_wrapped_items.png)
 
 What stands out is that:
 * the layout is now much more parsys-friendly
