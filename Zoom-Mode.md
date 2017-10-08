@@ -45,8 +45,7 @@ The second part of zooming feature lies within [complex](/reggie7/aem-tools/tree
 
 That's basically everything under the hood, the next section will supply examples that will clarify the theory and show how this mechanism is employed in practice to allow everything to work smoothly.
 
-#Usage
-
+# Usage
 Basic rules of implementing zoom mode are quite similar to what [[focus mode|Focus-Mode#usage]] needs in this matter. The difference lies in the fact here we'll need to extend [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex) component:
 * make your new component extend [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex) base component
     * you get [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/_cq_editConfig.xml) for free, in case you need to override it - remember to include the _zoom in/out_ button,
