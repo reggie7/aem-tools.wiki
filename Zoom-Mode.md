@@ -44,3 +44,12 @@ The second part of zooming feature lies within [complex](/reggie7/aem-tools/tree
     * if the current resource and **target** are not linearly related (c.**unrelated** is _true_) - **unrelated.html** is included.
 
 That's basically everything under the hood, the next section will supply examples that will clarify the theory and show how this mechanism is employed in practice to allow everything to work smoothly.
+
+#Usage
+
+Basic rules of implementing zoom mode are quite similar to what [[focus mode|Focus-Mode#usage]] needs in this matter. The difference lies in the fact here we'll need to extend [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex) component:
+* make your new component extend [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex) base component
+    * you get [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/_cq_editConfig.xml) for free, in case you need to override it - remember to include the _zoom in/out_ button,
+* implement **zoomed.html** script with your custom rendering of the component to allow more authoring options.
+
+The simplest example is the raw [zoomable](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/zoomable/.content.xml) where [zoomed.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/zoomable/zoomed.html) does not add any authoring options, just simply shows the view change principles. Another basic example is the [blog](localhost:4502/editor.html/content/mobirise/enigmatic/en/blog.html)'s [stage](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/stage) component where [zoomed.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/stage/zoomed.html) presents a [view](localhost:4502/editor.html/content/mobirise/enigmatic/en/blog.zoom.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fblog%2Fjcr%3Acontent%2Fcontent%2Fstage) that allows configuring the parallax background.
