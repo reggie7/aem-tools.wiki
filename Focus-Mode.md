@@ -55,12 +55,22 @@ What stands out is that:
 
 Let's say the container pseudo-markup looks like this:
 
-`
     <ul class="container">
-        <li>#include item_1</li>
-        <li>#include item_2</li>
-        <li>#include item_3</li>
-    </ul>
-`
 
-Then the container's pseudo-**focus.html** would look like this: `<div #include items></div>` and respectively for a single item's pseudo-**focus.html** we'd have: `<ul class="container"><li #include item.html></li></ul>`. There are many examples for [[zoom mode|zoom-mode]] that conform to the above schema, please check e.g. [gallery](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery)'s sample [page](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.html) and [code](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/zoomed.html) (also for [item](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/item/zoom.html)). The same example shows how similar those two special modes are - you can [focus](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.focus.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fgallery%2Fjcr%3Acontent%2Fcontent%2Fgallery) the same [page](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.html) and [code](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/focus.html) (also for [item](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/item/focus.html)) is basically an include of the zoom parts.
+        <li>#include item_1</li>
+
+        <li>#include item_2</li>
+
+        <li>#include item_3</li>
+
+    </ul>
+
+Then the container's pseudo-**focus.html** would look like this:
+
+`<div #include items></div>`
+
+and respectively for a single item's pseudo-**focus.html** we'd have:
+
+`<ul class="container"><li #include item.html></li></ul>`.
+
+There are many examples for [[zoom mode|zoom-mode]] that conform to the above schema, please check e.g. [gallery](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery)'s sample [page](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.html) and [code](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/zoomed.html) (also for [item](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/item/zoom.html)). The same example shows how similar those two special modes are - you can [focus](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.focus.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fgallery%2Fjcr%3Acontent%2Fcontent%2Fgallery) the same [page](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/gallery.html) and [code](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/focus.html) (also for [item](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/gallery/item/focus.html)) is basically an include of the zoom parts.
