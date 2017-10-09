@@ -106,7 +106,7 @@ To handle the ordering issue zoom mode was [added](/reggie7/aem-tools/blob/maste
 Note that the second issue came from the fact that [image](http://localhost:4502/crx/de/index.jsp#/content/enigmatic/hotspots/jcr%3Acontent/content/hotspots/image) holds the **imageMap** property while the actual layers are stored whithin [items](http://localhost:4502/crx/de/index.jsp#/content/enigmatic/hotspots/jcr%3Acontent/content/hotspots/items) node. One could play with [Ext JS](https://docs.adobe.com/docs/en/aem/6-3/develop/ref/widgets-api/index.html), but which AEM BE dev really enjoys that?
 
 # Remarks
-All of the above assumes the component to use zoom mode requires **sling:resourceSuperType** to point at [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex). That is indeed convenient, but moght not always be possible - then the solution is very simple:
+All of the above assumes the component to use zoom mode requires **sling:resourceSuperType** to point at [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex). That is indeed convenient, but might not always be possible - then the solution is very simple:
 * add **zoom.html** script to your component and allow it simply include [/apps/enigmatic/foundation/complex/zoom.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/zoom.html),
 * copy what you actually need from [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/_cq_editConfig.xml).
 
