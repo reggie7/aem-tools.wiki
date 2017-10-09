@@ -61,3 +61,9 @@ Here are the tools that I would use:
 * [[Expand Mode|expand-mode]]
 
 Please familiarize yourself with [[parsys and ComplexComponent|Enigmatic-parsys-and-ComplexComponent.java]] to better understand those above.
+
+### Special aspects
+One could easily use the [lib](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/lib.html) developed within special modes implementation to introduce a construct of **aspects** for a given component. Just the way author mode allows e.g. _preview_ + _edit_ + _design_ + etc. modes for the whole page - the [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex) [template](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/lib.html) allows a simple mechanism for handling different views of a single component. [complex.js](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/clientlib/js/complex.js)' **toggleMode** function permits any _selector_ as **targetMode**. The things to do would be to:
+* add an approppriate selector to [parsys](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys),
+* add a [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/_cq_editConfig.xml) entry with [toggleMode](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/clientlib/js/complex.js#L164),
+* add the aspect selector inside the component in question.
