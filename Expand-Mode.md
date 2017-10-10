@@ -52,3 +52,10 @@ Note that the designs [file](/reggie7/aem-tools/blob/master/ui.apps/src/main/con
 	</page>
 
 Unfortunately that's an inevitable consequence of the double proxy approach described above.
+
+## Rule of thumb
+So to summarize - these would be the steps to introduce expand mode to a new component:
+* make it extend [complex](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex),
+* configure **Expand** button in **cq:editConfig**,
+* create an authoring component in the location **expand/author** relative to your component (it's important to keep it this way exactly),
+* modify **designs** to incorporate intermediate **page/author** _nt:unstructured_ nodes directly under the one corresponding to your component.
