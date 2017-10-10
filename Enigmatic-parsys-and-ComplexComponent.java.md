@@ -9,7 +9,6 @@ Every [parsys](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/
 Configuration for this feature is made as easy as possible probably: one needs to simply alter the [designs](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/mobirise/_jcr_content/page/.content.xml) (where the allowed components go anyway) by adding the following node right under the one corresponding to the parsys to be customized:
 
 	<new jcr:primaryType="nt:unstructured"
-
 		cq:emptyText="Drag my components here" />
 
 So the node name is **new** and its property **cq:emptyText** drives the configuration.
