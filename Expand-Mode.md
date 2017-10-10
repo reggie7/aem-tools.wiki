@@ -63,4 +63,4 @@ So to summarize - these would be the steps to introduce expand mode to a new com
 # Remarks
 There are some drawbacks of this approach unfortunately.
 * It will not work for [Touch UI](https://docs.adobe.com/docs/en/aem/6-3/develop/the-basics/touch-ui-concepts.html) currently since [editor.html](http://localhost:4502/editor.html) renders _cq:Page_ resources only... Check for [yourself](http://localhost:4502/editor.html/content/enigmatic/expandable/jcr:content/content/expandable.expand.html) - any resource will produce an [empty](http://localhost:4502/editor.html/content/enigmatic/expandable/jcr:content/content/expandable.expand.html) page. 
-* Designs get extra nodes that will affect the search paths for placing the components based on them - I've noticed a slight decrease in performance in [classic UI](https://docs.adobe.com/docs/en/aem/6-3/author/classicui.html) sometimes.
+* Designs get extra nodes that will affect the search paths for placing the components based on them - I've noticed a slight decrease in performance in [Classic UI](https://docs.adobe.com/docs/en/aem/6-3/author/classicui.html) sometimes.
