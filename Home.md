@@ -10,4 +10,5 @@ The [first](http://localhost:4502/sites.html/content/enigmatic) part is very raw
 The [second](http://localhost:4502/sites.html/content/mobirise) piece is quite the opposite. It's much closer to a real life scenario usage of the features. It's definitely not a production ready project in there yet, but still it should hopefully be quite close to such state. The front end comes from [Mobirise's](https://mobirise.com/) Free HTML Bootstrap templates: [One Page](https://mobirise.com/bootstrap-template/one-page.html) and [Blog Demo](https://mobirise.com/bootstrap-template/blog.html). The ones linked might differ from the version used by me since they've updated their examples.
 
 # Features
-- [[Complex components authoring|Complex-multi-layered-components-authoring]]
+* [[Custom parsys|Enigmatic-parsys-and-ComplexComponent.java]]
+* [[Complex components authoring|Complex-multi-layered-components-authoring]]
