@@ -25,6 +25,30 @@ That was actually quite straightforward. We establish an example content structu
 * We can finally find our author-only and author-friendly rendering in the file [enigmatic/test/expandable/expand/author/author.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expand/author/author.html),
 * Additionally - there is a **Collapse** button within the component expanded page that allows us to go back to the source page itself.
 
-The structure changed now like this:
+The structure changed like this now:
 
 ![expanded expandable](http://reggie-7.pl/resources/aem/expandable_expanded.png)
+
+# Usage
+Once the above is in place the usage scenario is actually not that difficult. The [expandable](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable) component needed the following:
+* an entry in [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/_cq_editConfig.xml) to add the button,
+* an [expand/author](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expand/author) subcomponent directly under [enigmatic/test/expandable](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable) with the author [script](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expand/author/author.html).
+
+The [table](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table)'s [row](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row) needed:
+* [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row/_cq_editConfig.xml)
+* the authoring [script](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row/expand/author/author.html),
+* an entry inside [designs](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/enigmatic/_jcr_content/page/.content.xml).
+
+Since the [header](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/header) [extends](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/header/.content.xml) the [row](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row) - its [expand/author](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/header/expand/author) also [extends](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/header/expand/author/.content.xml) its [row](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row)'s [counterpart](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/table/row/expand/author). But the [designs](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/enigmatic/_jcr_content/page/.content.xml#L9) are separate anyway.
+
+Note that the designs [file](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/enigmatic/_jcr_content/page/.content.xml) is different compared to what a normal authoring mode would provide. The difference is obviously an addition of the following intermediate xml elements:
+
+	<page jcr:primaryType="nt:unstructured">
+
+		<author jcr:primaryType="nt:unstructured">
+
+		</author>
+
+	</page>
+
+Unfortunately that's an inevitable consequence of the double proxy approach described above.
