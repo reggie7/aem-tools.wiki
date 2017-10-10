@@ -13,6 +13,10 @@ Let's examine the structure on the [expandable](/reggie7/aem-tools/tree/master/u
 * The file [expandable.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expandable.html) contains the final look of our component from the publish perspective,
 * The [context](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/_cq_editConfig.xml) menu of our [component](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable) contains a custom **Expand** button. A click on the button redirects to the independent expand edit page: [/content/enigmatic/expandable/jcr:content/content/expandable.expand.html](http://localhost:4502/cf#/content/enigmatic/expandable/jcr:content/content/expandable.expand.html).
 
+So basically we have this kind of structure:
+
+![regular expandable](http://reggie-7.pl/resources/aem/expandable_regular.png)
+
 That was actually quite straightforward. We establish an example content structure and from non-statdard operations - only introduce a new button which simply moves us to a different URL. What happens next then? That's the heart of the solution:
 * The browser opens a URL: [/content/enigmatic/expandable/jcr:content/content/expandable.expand.html](http://localhost:4502/cf#/content/enigmatic/expandable/jcr:content/content/expandable.expand.html),
 * That is not a page though! It is a simple [nt:unstructured](http://localhost:4502/crx/de/index.jsp#/content/enigmatic/expandable/jcr%3Acontent/content/expandable) resource of type [enigmatic/test/expandable](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable). But there is an additional selector here to consider: **expand**. After examination we conclude that AEM renders output using file [enigmatic/foundation/complex/expand/expand.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/expand/expand.html),
@@ -20,3 +24,7 @@ That was actually quite straightforward. We establish an example content structu
 * The script [main.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/expand/page/main.html) includes [/content/enigmatic/expandable/jcr:content/content/expandable](http://localhost:4502/crx/de/index.jsp#/content/enigmatic/expandable/jcr%3Acontent/content/expandable) forcing it to be rendered as [enigmatic/test/expandable/expand/author](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expand/author),
 * We can finally find our author-only and author-friendly rendering in the file [enigmatic/test/expandable/expand/author/author.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable/expand/author/author.html),
 * Additionally - there is a **Collapse** button within the component expanded page that allows us to go back to the source page itself.
+
+The structure changed now like this:
+
+![expanded expandable](http://reggie-7.pl/resources/aem/expandable_expanded.png)
