@@ -10,5 +10,9 @@ The [first](http://localhost:4502/sites.html/content/enigmatic) part is very raw
 The [second](http://localhost:4502/sites.html/content/mobirise) piece is quite the opposite. It's much closer to a real life scenario usage of the features. It's definitely not a production ready project in there yet, but still it should hopefully be quite close to such state. The front end comes from [Mobirise's](https://mobirise.com/) Free HTML Bootstrap templates: [One Page](https://mobirise.com/bootstrap-template/one-page.html) and [Blog Demo](https://mobirise.com/bootstrap-template/blog.html). The ones linked might differ from the version used by me since they've updated their examples.
 
 # Features
+Here are some of the features that can't be explained with a single line paragraph:
 * [[Custom parsys|Enigmatic-parsys-and-ComplexComponent.java]]
 * [[Complex components authoring|Complex-multi-layered-components-authoring]]
+
+## Message Styles
+I've been involved with quite some AEM projects in my career already and what stroke me was the fact that none of them (besides my extremely short encounter with [Cognifide](https://www.cognifide.com/)) has used any visual distinction for warnings/messages/errors presented to the authors while editing pages. The authoring info would simply vanish within the page. And the solution is sooo simple... In [aem-tools](/reggie7/aem-tools) I'm presenting most of the styling inside [/content/enigmatic](http://localhost:4502/editor.html/content/enigmatic.html) sample content page. The classes re defined in [messages](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/etc/designs/enigmatic/clientlib-author/messages) clientlib.
