@@ -20,6 +20,9 @@ There are two approaches used within [aem-tools](/reggie7/aem-tools) that needed
 One must take into account it will not work forever in AEM > 6.3 since [Inspectable.js](http://localhost:4502/crx/de/index.jsp#/libs/cq/gui/components/authoring/editors/clientlibs/core/js/model/Inspectable.js) says:
 _\*WARNING:\* This class will probably be deprecated and then merged into the Editable class in the future_.
 
+# Search Paths
+[Parsys](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys) got equipped with a small handy script [sp.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys/sp.html) to aid designs creation. Its purpose is to render all the search paths for a given parsys. Given e.g. [/content/enigmatic/jcr:content/content](http://localhost:4502/crx/de/index.jsp#/content/enigmatic/jcr%3Acontent/content) parsys resource we'd enter [/content/enigmatic/jcr:content/content.sp.html](http://localhost:4502/content/enigmatic/jcr:content/content.sp.html) and get the full list.
+
 # ComplexComponent
 Some of the parsys' selector scripts are using a core [Sling Model](https://sling.apache.org/documentation/bundles/models.html) java class [pl.enigmatic.aem.ComplexComponent](/reggie7/aem-tools/blob/master/core/src/main/java/pl/enigmatic/aem/ComplexComponent.java). It's purpose is to describe the relation between the current resource (i.e. the one that is using the model in a script) and the target resource of a [[special mode|Complex-multi-layered-components-authoring]]. Thus it exposes the following properties:
 * **target** - a String property that holds the JCR path to the resource that holds the focus currently (property comes from the URL parameter),
