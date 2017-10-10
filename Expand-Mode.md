@@ -44,11 +44,7 @@ Since the [header](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_r
 Note that the designs [file](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/enigmatic/_jcr_content/page/.content.xml) is different compared to what a normal authoring mode would provide. The difference is obviously an addition of the following intermediate xml elements:
 
 	<page jcr:primaryType="nt:unstructured">
-
-		<author jcr:primaryType="nt:unstructured">
-
-		</author>
-
+		<author jcr:primaryType="nt:unstructured">...</author>
 	</page>
 
 Unfortunately that's an inevitable consequence of the double proxy approach described above.
