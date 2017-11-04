@@ -11,6 +11,7 @@ The [second](http://localhost:4502/sites.html/content/mobirise) piece is quite t
 
 # Features
 Here are some of the features that can't be explained with a single line paragraph:
+* [[Components Creation Rules|Components-Creation-Rules]]
 * [[Custom parsys|Enigmatic-parsys-and-ComplexComponent.java]]
 * [[Complex components authoring|Complex-multi-layered-components-authoring]]
 
