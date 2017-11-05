@@ -36,3 +36,37 @@ Labels for button texts _OK_, _Continue_, _Cancel_ do not belong in i18n. I've s
 * you will need to develop proper ways to access common properties, which will take a little more time (but I've done it for you [[here|global-configs]] already).
 
 For me it's yet another example of thinking out of the box that's gone wrong. There are interpretations that say **i18n** is allowed for simple labels. It's an indication that bad and ugly code is about to be developed... Run, just run.
+
+# Aggregation over inheritance
+Try to favor content aggregation over inheritance. This rule works just as in classes within object oriented programming. We'd rather favor dividing resource data into subresources over creating attributes that need a lot of prefixes making their names very long to be meaningful. Don't be afraid of subresources. You will be able to e.g. use them later more uniformly throughout the whole application. E.g. to use one model to adapt to from different resources.
+
+Imagine you have a [contact form](https://github.com/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/content/contact-form) component. What it does is the following:
+* defines parameters of an email that the user will send to us, the company (recipients, template, subject,...),
+* defines the parameters of an email that we will send as the confirmation of receiving user's e-mail (sender, template, subject).
+
+We could try to add the values directly on the contact resource, e.g.:
+* inquiryRecipients
+* inquiryTemplate
+* inquirySubject
+* autorespondSender
+* autorespondTemplate
+* autoresondSubject
+
+Then Java HTL model for sending those e-mails needs fields for that exactly as they are named above. But if instead we used:
+* inquiry/recipients
+* inquiry/template
+* inquiry/subject
+* autorespond/sender
+* autorespond/template
+* autoresond/subject
+
+then we can simply work on two resources: inquiry and autorespond which can be adapted to the same [model](https://github.com/reggie7/aem-tools/blob/master/core/src/main/java/pl/enigmatic/mobirise/aem/comps/contact/EmailModel.java) now. They can then also be displayed (e.g. for the author) in a uniform manner.
+
+Another example is when you allow an image inside your component - it's safer to make it a separate resource. Why? E.g. width property is used by the image rendering code and in case you want to add such property on the main resource - you simply can't.
+
+Generally - standardization is very powerful for avoiding additional work later...
+
+### Pros
+* you can create a tool for one part of content and then be able to reuse it for another,
+* the new content structure is easier to read once you get used to the old one,
+* you can reuse the same scripts to render a subresource.
