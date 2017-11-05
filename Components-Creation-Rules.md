@@ -70,3 +70,14 @@ Generally - standardization is very powerful for avoiding additional work later.
 * you can create a tool for one part of content and then be able to reuse it for another,
 * the new content structure is easier to read once you get used to the old one,
 * you can reuse the same scripts to render a subresource.
+
+# Use the existing content
+Don't force the author to duplicate information that already exists somewhere else. You can simply use the default values derived from there, but maybe add an option to override them if actually needed. When creating a link to a page we can display it's internal labels (navigation title, page title, jcr:title, subtitle, name) instead of using additional text. But an override option should be supplied in case author needs that.
+
+I've seen projects that were using a couple of sources within content repository where a value for X was defined. Why not use just one? Every time we had to configure components that relied on X - we were not sure which place they should come from. There should have been just one point of entry. Why would content editors be forced to change the same value multiple times? Some more teams coordination was needed...
+
+### Pros
+* less work and more data consistency for the author,
+* less copy/paste for the author,
+* less confusion - one source works better than multiple ones.
+
