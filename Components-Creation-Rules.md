@@ -81,3 +81,18 @@ I've seen projects that were using a couple of sources within content repository
 * less copy/paste for the author,
 * less confusion - one source works better than multiple ones.
 
+# Remember context
+Remember context and use uniform naming. Use accurate names within the given context - not too short, not too long. Don't duplicate the context as it adds no useful information, just complexity in naming. The sling:resourceType tells you where you are, you don't need to remind it everywhere. In case you are developing a component _mycomponent_ there is no need to name its properties with additional prefix _mycomponent_. Why use _mycomponentHeight_ if you can simply name it _height_? Your context is _mycomponent_ already, you know it. On the other hand - _h_ would be too short.
+
+The rule above applies in the same manner to JCR content as to class properties in a programming language or column names in a relational database. Another examples would be:
+* _teaseritems_, _galleryitems_ - bad names, use **items** simply as the context tells you where you are - inside a teaser or inside a gallery,
+* _linksparsys_, _buttonsparsys_ - bad, use **links**/**buttons** instead as the **sling:resourceType** tells you already these are paragraph systems,
+* **color** - good inside a font related resource, bad for text component where it should probably be either **backgroundColor** or **foregroundColor**,
+* _linkreference_, _linktitle_, _linktext_ - bad inside a link component where the context is known - use **reference**, **title**, **text**.
+
+### Pros
+* going through **items** every time it is needed is much simpler than always conforming to a non-standard name,
+* copy/paste of code is less error-prone,
+* less is more.
+### Cons
+* you will need to remember the context, but you are the smartest person I know - you can do it!
