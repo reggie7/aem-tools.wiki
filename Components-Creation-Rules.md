@@ -50,7 +50,7 @@ We could try to add the values directly on the contact resource, e.g.:
 * inquirySubject
 * autorespondSender
 * autorespondTemplate
-* autoresondSubject
+* autorespondSubject
 
 Then Java HTL model for sending those e-mails needs fields for that exactly as they are named above. But if instead we used:
 * inquiry/recipients
@@ -58,7 +58,7 @@ Then Java HTL model for sending those e-mails needs fields for that exactly as t
 * inquiry/subject
 * autorespond/sender
 * autorespond/template
-* autoresond/subject
+* autorespond/subject
 
 then we can simply work on two resources: inquiry and autorespond which can be adapted to the same [model](https://github.com/reggie7/aem-tools/blob/master/core/src/main/java/pl/enigmatic/mobirise/aem/comps/contact/EmailModel.java) now. They can then also be displayed (e.g. for the author) in a uniform manner.
 
