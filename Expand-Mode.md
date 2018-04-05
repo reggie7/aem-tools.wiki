@@ -15,7 +15,7 @@ Let's examine the structure on the [expandable](/reggie7/aem-tools/tree/master/u
 
 So basically we have this kind of structure:
 
-![regular expandable](http://reggie-7.pl/resources/aem/expandable_regular.png)
+![regular expandable](/reggie7/aem-tools/blob/master/images/expandable_regular.png)
 
 That was actually quite straightforward. We establish an example content structure and from non-statdard operations - only introduce a new button which simply moves us to a different URL. What happens next then? That's the heart of the solution:
 * The browser opens a URL: [/content/enigmatic/expandable/jcr:content/content/expandable.expand.html](http://localhost:4502/cf#/content/enigmatic/expandable/jcr:content/content/expandable.expand.html),
@@ -27,7 +27,7 @@ That was actually quite straightforward. We establish an example content structu
 
 The structure changed like this now:
 
-![expanded expandable](http://reggie-7.pl/resources/aem/expandable_expanded.png)
+![expanded expandable](/reggie7/aem-tools/blob/master/images/expandable_expanded.png)
 
 # Usage
 Once the above is in place the usage scenario is actually not that difficult. The [expandable](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/expandable) component needed the following:
