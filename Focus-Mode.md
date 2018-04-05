@@ -4,7 +4,7 @@ So the story goes like this. We have some shared pool pages that allow editors t
 
 That's where the focus mode came in handy. It's initial purpose was exactly this - to strip the page from non-essential content and simply present the component in question:
 
-[![focus mode video](http://reggie-7.pl/resources/aem/focus-mode-video.jpg)](https://youtu.be/vdFUT2oJEzQ)
+[![focus mode video](/reggie7/aem-tools/blob/master/images/focus-mode-video.jpg)](https://youtu.be/vdFUT2oJEzQ)
 
 The simplest example from the video is [enigmatic/focusable](http://localhost:4502/editor.html/content/enigmatic/focusable.html). The focusable component can be found at [enigmatic/test/focusable](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable). [cq:editConfig](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/_cq_editConfig.xml) defines the custom action config for focus toggle button which comes from [complex.js](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/complex/clientlib/js/complex.js) clientlib. [focusable.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/focusable.html) defines what the regular view renders and [focus.html](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/test/focusable/focusable.html) drives the selector inside the focus mode.
 
@@ -37,11 +37,11 @@ Focus is nice for one level depth of complexity. At least that's the way it's mo
 
 The most common (from my experience) usage comes from container-like complex components (like e.g. [slider](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/mobirise/components/blog/slider) from [blog](http://localhost:4502/editor.html/content/mobirise/enigmatic/en/blog.focus.html?target=%2Fcontent%2Fmobirise%2Fenigmatic%2Fen%2Fblog%2Fjcr%3Acontent%2Fcontent%2Fslider) page). Let's consider the schema below:
 
-![schematic complex component](http://reggie-7.pl/resources/aem/complex_component.png)
+![schematic complex component](/reggie7/aem-tools/blob/master/images/complex_component.png)
 
 The component consists of an arbitrary number of items and the end user will see them in a parsys unfriendly layout. What is more - the markup of the items does not need to necessarily fit AEM's parsys markup. But as AEM developers we'd like to make it authorable - and actually parsys is usually our tool of choice in such events (if not - [[it should be|Complex-multi-layered-components-authoring#solutions]]). So in focus mode (also in [[zoom|zoom-mode]] or [[expand|expand-mode]] modes) we would transform the layout to look like this:
 
-![schematic complex component focused](http://reggie-7.pl/resources/aem/complex_component_parsys_wrapped_items.png)
+![schematic complex component focused](/reggie7/aem-tools/blob/master/images/complex_component_parsys_wrapped_items.png)
 
 What stands out is that:
 * the layout is now much more parsys-friendly
