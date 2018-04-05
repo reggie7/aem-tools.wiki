@@ -9,7 +9,7 @@ Let's examine some concrete examples. I've come across them and have also strugg
 
 ## Example 1: Carousel slider
 
-![Sample Carousel Slider](http://weppot.com/wp-content/uploads/2013/09/top11sliders_bannerRotatorSlider_screenshot-1024x556.jpg)
+![Sample Carousel Slider](/reggie7/aem-tools/blob/master/images/carousel_example.jpg)
 
 Quite common component with different variations needed in most corporate websites within some general pages like homepage, products list, news list, etc. There is some scripting involved of course to make the images slide, maybe a tricky CSS styling. Such component causes a discrepancy between author mode and final publish view. On one hand we have this densely packed view of many elements that share the same piece of viewport in the publish mode. But on the other - we would like it also to be configurable for the author, so basically we need to break this packing - we need to separate individual elements.
 
@@ -17,7 +17,7 @@ The single images (or whatever content an individual element represents) might c
 
 ## Example 2: Complex dropdown navigation menu
 
-![Expanded menu panel](http://reggie-7.pl/wp-content/uploads/2014/10/cg-architect-mega-menu.jpg)
+![Expanded menu panel](/reggie7/aem-tools/blob/master/images/popup_menu_example.jpg)
 
 Another common component for content rich brand websites. A complex popup menu with lots of hidden panels that show up upon hovering with the mouse pointer. The content of hidden panels can be anything actually. You can imagine adding custom column layouts with separately designed paragraph systems for each of them. And every column might contain different components - both custom configured in place, e.g. a set of custom links.
 
@@ -27,7 +27,7 @@ Now imagine integrating this kind of component nicely within a rich already end 
 
 So in general then the problem occurs when the final rendition of the component in publish mode does not allow a straightforward configuration in author mode. And it requires a different view for the editor compared to what the end user shall see. The simplest and most common general case is a compound of a varying number of simple elements.
 
-![complex component.](http://reggie-7.pl/resources/aem/complex_component.png)
+![complex component.](/reggie7/aem-tools/blob/master/images/complex_component.png)
 
 Then the natural way of handling them in AEM is usually a paragraph system. But it's much easier to use a vertically expanding parsys than trying to make it work horizontally.
 
@@ -36,7 +36,7 @@ So what possible solutions do we have for such a setup? I've seen a couple in my
 
 The first approach is the easiest yet naive. We simply show the author a different view of our component. In publish we present the final rendition view, but for editing we include the parsys of partial items vertically.
 
-![complex component items parsys](http://reggie-7.pl/resources/aem/complex_component_items_parsys_expanded.png)
+![complex component items parsys](/reggie7/aem-tools/blob/master/images/complex_component_items_parsys_expanded.png)
 
 But imagine what happens when an author wants to add several compound components and all of them are unfolded like that. The page becomes unnecesserily elongated and it becomes unbearable for the content entry staff.
 
