@@ -3,7 +3,7 @@ Many features rely heavily on the custom [parsys](/reggie7/aem-tools/tree/master
 # Custom new area text
 Every [parsys](/reggie7/aem-tools/tree/master/ui.apps/src/main/content/jcr_root/apps/enigmatic/foundation/parsys) instance in the [project](/reggie7/aem-tools) can have its own custom replacement text for the default _Drag components or assets here_:
 
-![custom parsys new text](http://reggie-7.pl/resources/aem/custom_parsys_new_text.png)
+![custom parsys new text](/reggie7/aem-tools/blob/master/images/custom_parsys_new_text.png)
 
 ## Usage
 Configuration for this feature is made as easy as possible probably: one needs to simply alter the [designs](/reggie7/aem-tools/blob/master/ui.apps/src/main/content/jcr_root/etc/designs/mobirise/_jcr_content/page/.content.xml) (where the allowed components go anyway) by adding the following node right under the one corresponding to the parsys to be customized:
@@ -34,7 +34,7 @@ Some of the parsys' selector scripts are using a core [Sling Model](https://slin
 
 Let's consider this resource tree example:
 
-![complex java example](http://reggie-7.pl/resources/aem/complex_java.png)
+![complex java example](/reggie7/aem-tools/blob/master/images/complex_java.png)
 
 and assume that we have **target="/content/enigmatic/table/jcr:content/content/table/rows/row_1"**. In this setup the following are the values of the above properties depending on the current resource **resource**:
 * resource=**/content/enigmatic/table/jcr:content/content**:
